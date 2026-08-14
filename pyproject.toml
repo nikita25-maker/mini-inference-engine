@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-inference-engine"
+version = "0.1.0"
+description = "An educational, milestone-driven LLM inference runtime"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "mini-inference-engine contributors"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+gpu = [
+  "torch>=2.2",
+  "numpy>=1.24",
+  "importlib-metadata>=4.4; python_version < '3.10'",
+]
+triton = [
+  "torch>=2.2",
+  "numpy>=1.24",
+  "importlib-metadata>=4.4; python_version < '3.10'",
+  "triton>=2.2; platform_system == 'Linux'",
+]
+
+[project.scripts]
+mini-engine = "mini_inference.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
